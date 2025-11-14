@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&J Store - التسوق الإلكتروني</title>
+    <link rel="shortcut icon" href="Screenshot 2025-11-06 123340.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #1a252f;
+            --gray: #95a5a6;
+            --success: #2ecc71;
+            --warning: #e67e22;
+            --error: #e74c3c;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --card-bg: white;
+            --border-color: #ddd;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --text-color: #f0f0f0;
+            --card-bg: #16213e;
+            --primary: #3498db;
+            --border-color: #2d3748;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle, .user-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover, .user-toggle:hover {
+            transform: rotate(10deg);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            display: none;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 152, 219, 0.8) 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Auth Section */
+        .auth-section {
+            padding: 80px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .auth-form {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .password-input {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .password-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .terms-group input {
+            margin-top: 5px;
+        }
+
+        .terms-group label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .terms-group a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .terms-group a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-google {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-google:hover {
+            background-color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        .form-switch {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-color);
+        }
+
+        .form-switch a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* Messages */
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .error-message {
+            background-color: var(--error);
+            color: white;
+        }
+
+        .warning-message {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .auth-form {
+                padding: 30px 20px;
+            }
+            
+            .auth-tab {
+                padding: 15px 20px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <h1>M&J Store</h1>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#products">المنتجات</a>
+                <a href="#about">من نحن</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu">
+                    <button class="user-toggle" id="userToggle">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="#" id="loginLink">تسجيل الدخول</a>
+                        <a href="#" id="registerLink">إنشاء حساب</a>
+                        <a href="#">طلباتي</a>
+                        <a href="#">إعدادات الحساب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>اكتشف أحدث صيحات الموضة</h2>
+            <p>من الملابس اليومية إلى الملابس الرسمية، نقدم لك أفضل الأنماط من حول العالم بأسعار لا تقبل المنافسة.</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                <a href="#about" class="btn btn-outline">تعرف علينا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <div class="section-title">
+            <h2>لماذا تختار M&J Store؟</h2>
+            <p>نحن نقدم أفضل تجربة تسوق إلكتروني مع مزايا حصرية لعملائنا</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>شحن مجاني</h3>
+                <p>نوفر شحن مجاني لجميع الطلبات فوق 50$ في جميع أنحاء البلاد</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <h3>إرجاع سهل</h3>
+                <p>سياسة إرجاع لمدة 30 يوم لضمان رضاك التام عن مشترياتك</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>تسوق آمن</h3>
+                <p>بياناتك محمية بأحدث تقنيات التشفير لتجربة تسوق آمنة</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>دعم فني 24/7</h3>
+                <p>فريق دعم فني متاح على مدار الساعة لمساعدتك في أي استفسار</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section class="auth-section" id="auth">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab" id="loginTab">تسجيل الدخول</button>
+                <button class="auth-tab active" id="registerTab">إنشاء حساب</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <div class="form-header">
+                    <h2>مرحباً بعودتك</h2>
+                    <p>سجل الدخول إلى حسابك</p>
+                </div>
+                
+                <div class="message success-message" id="loginSuccessMessage">
+                    <i class="fas fa-check-circle"></i> تم تسجيل الدخول بنجاح!
+                </div>
+                
+                <div class="message error-message" id="loginErrorMessage">
+                    <i class="fas fa-exclamation-triangle"></i> معلومات غير صحيحة. يرجى التحقق من بياناتك.
+                </div>
+                
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" class="form-label">كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" class="form-control" placeholder="أدخل كلمة المرور" required>
+                            <button type="button" class="password-toggle" id="toggleLoginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="terms-group" style="margin-bottom: 0;">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">تذكرني</label>
+                        </div>
+                        <a href="#" style="color: var(--accent); text-decoration: none; font-size: 0.9rem;">نسيت كلمة المرور؟</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">تسجيل الدخول</button>
+                    
+                    <div class="divider" style="text-align: center; margin: 20px 0; color: var(--gray);">أو</div>
+                    
+                    <button type="button" class="btn btn-google btn-block">
+                        <i class="fab fa-google"></i> تسجيل الدخول باستخدام جوجل
+                    </button>
+                </form>
+                
+                <div class="form-switch">
+                    ليس لديك حساب؟ <a href="#" id="switchToRegister">اشترك الآن</a>
+                </div>
+            </div>
+            
+            <!-- Registration Form -->
+            <div class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-header">
+                    <h2>انضم إلى M&J Store</h2>
+                    <p>أنشئ حساباً لبدء التسوق</p>
+                </div>
+                
+                <div class="message success-message" id="registerSuccessMessage">
+                    <i class="fas fa-check-circle"></i> تم التسجيل بنجاح!
+                </div>
+                
+                <div class="message error-message" id="registerErrorMessage">
+                    <i class="fas fa-exclamation-triangle"></i> حدث خطأ في التسجيل. يرجى المحاولة مرة أخرى.
+                </div>
+                
+                <form id="registrationFormElement">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">الاسم الكامل</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم هاتفك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" class="form-label">كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="registerPassword" class="form-control" placeholder="أنشئ كلمة مرور" required>
+                            <button type="button" class="password-toggle" id="toggleRegisterPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="أكد كلمة المرور" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">أوافق على <a href="#">شروط الخدمة</a> و <a href="#">سياسة الخصوصية</a></label>
+                    </div>
+                    
+                    <div class="terms-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">اشترك في النشرة الإخبارية للحصول على التحديثات والعروض</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="registerBtn">إنشاء حساب</button>
+                    
+                    <div class="divider" style="text-align: center; margin: 20px 0; color: var(--gray);">أو</div>
+                    
+                    <button type="button" class="btn btn-google btn-block">
+                        <i class="fab fa-google"></i> التسجيل باستخدام جوجل
+                    </button>
+                </form>
+                
+                <div class="form-switch">
+                    لديك حساب بالفعل؟ <a href="#" id="switchToLogin">سجل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>M&J Store</h3>
+                <p>وجهتك المميزة للأزياء. نقدم لك أحدث صيحات الموضة من حول العالم بأسعار لا تقبل المنافسة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>خدمة العملاء</h3>
+                <ul class="footer-links">
+                    <li><a href="#">مركز المساعدة</a></li>
+                    <li><a href="#">طرق الدفع</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">الشحن والتوصيل</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>اتصل بنا</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> العنوان: مدينة الرياض، المملكة العربية السعودية</li>
+                    <li><i class="fas fa-phone"></i> الهاتف: 92544170</li>
+                    <li><i class="fas fa-envelope"></i> البريد: haninedjebabli@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2023 M&J Store</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const elements = {
+            themeToggle: document.getElementById('themeToggle'),
+            userToggle: document.getElementById('userToggle'),
+            userDropdown: document.getElementById('userDropdown'),
+            loginTab: document.getElementById('loginTab'),
+            registerTab: document.getElementById('registerTab'),
+            loginForm: document.getElementById('loginForm'),
+            registerForm: document.getElementById('registerForm'),
+            loginFormElement: document.getElementById('loginFormElement'),
+            registrationFormElement: document.getElementById('registrationFormElement'),
+            switchToRegister: document.getElementById('switchToRegister'),
+            switchToLogin: document.getElementById('switchToLogin'),
+            loginSuccessMessage: document.getElementById('loginSuccessMessage'),
+            loginErrorMessage: document.getElementById('loginErrorMessage'),
+            registerSuccessMessage: document.getElementById('registerSuccessMessage'),
+            registerErrorMessage: document.getElementById('registerErrorMessage'),
+            loginBtn: document.getElementById('loginBtn'),
+            registerBtn: document.getElementById('registerBtn'),
+            loginLink: document.getElementById('loginLink'),
+            registerLink: document.getElementById('registerLink')
+        };
+
+        // Initialize the application
+        function init() {
+            setupEventListeners();
+            checkSavedTheme();
+            // Start with registration form visible
+            switchAuthForm('register');
+        }
+
+        // Check for saved theme preference
+        function checkSavedTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                const icon = elements.themeToggle.querySelector('i');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            elements.themeToggle.addEventListener('click', toggleTheme);
+            
+            // User dropdown
+            elements.userToggle.addEventListener('click', toggleUserDropdown);
+            
+            // Auth tabs
+            elements.loginTab.addEventListener('click', () => switchAuthForm('login'));
+            elements.registerTab.addEventListener('click', () => switchAuthForm('register'));
+            elements.switchToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('register');
+            });
+            elements.switchToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('login');
+            });
+            
+            // User menu links
+            elements.loginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('login');
+                elements.userDropdown.classList.remove('show');
+                document.getElementById('auth').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            elements.registerLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuthForm('register');
+                elements.userDropdown.classList.remove('show');
+                document.getElementById('auth').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Password toggles
+            document.getElementById('toggleLoginPassword').addEventListener('click', 
+                () => togglePasswordVisibility('loginPassword'));
+            document.getElementById('toggleRegisterPassword').addEventListener('click', 
+                () => togglePasswordVisibility('registerPassword'));
+            document.getElementById('toggleConfirmPassword').addEventListener('click', 
+                () => togglePasswordVisibility('confirmPassword'));
+            
+            // Form submissions
+            elements.loginFormElement.addEventListener('submit', handleLogin);
+            elements.registrationFormElement.addEventListener('submit', handleRegistration);
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!elements.userToggle.contains(e.target) && !elements.userDropdown.contains(e.target)) {
+                    elements.userDropdown.classList.remove('show');
+                }
+            });
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = elements.themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Toggle user dropdown
+        function toggleUserDropdown() {
+            elements.userDropdown.classList.toggle('show');
+        }
+
+        // Switch between login and register forms
+        function switchAuthForm(formType) {
+            if (formType === 'login') {
+                elements.loginTab.classList.add('active');
+                elements.registerTab.classList.remove('active');
+                elements.loginForm.style.display = 'block';
+                elements.registerForm.style.display = 'none';
+                // Clear any messages
+                hideMessages();
+            } else {
+                elements.loginTab.classList.remove('active');
+                elements.registerTab.classList.add('active');
+                elements.loginForm.style.display = 'none';
+                elements.registerForm.style.display = 'block';
+                // Clear any messages
+                hideMessages();
+            }
+        }
+
+        // Hide all success and error messages
+        function hideMessages() {
+            elements.loginSuccessMessage.style.display = 'none';
+            elements.loginErrorMessage.style.display = 'none';
+            elements.registerSuccessMessage.style.display = 'none';
+            elements.registerErrorMessage.style.display = 'none';
+        }
+
+        // Toggle password visibility
+        function togglePasswordVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggleButton = document.getElementById(`toggle${fieldId.charAt(0).toUpperCase() + fieldId.slice(1)}`);
+            const icon = toggleButton.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                elements.loginErrorMessage.textContent = 'يرجى ملء جميع الحقول المطلوبة';
+                elements.loginErrorMessage.style.display = 'block';
+                return;
+            }
+            
+            elements.loginBtn.classList.add('btn-loading');
+            elements.loginBtn.disabled = true;
+            
+            try {
+                const response = await fetch('connect.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `action=login&email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+                });
+                
+                const result = await response.text();
+                
+                if (result.includes('نجاح')) {
+                    elements.loginSuccessMessage.style.display = 'block';
+                    elements.loginErrorMessage.style.display = 'none';
+                    
+                    // Simulate redirect
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    elements.loginErrorMessage.textContent = 'بيانات الدخول غير صحيحة';
+                    elements.loginErrorMessage.style.display = 'block';
+                    elements.loginSuccessMessage.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                elements.loginErrorMessage.textContent = 'حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.';
+                elements.loginErrorMessage.style.display = 'block';
+            } finally {
+                elements.loginBtn.classList.remove('btn-loading');
+                elements.loginBtn.disabled = false;
+            }
+        }
+
+        // Handle registration
+        async function handleRegistration(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const termsAccepted = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!fullName || !email || !password || !confirmPassword) {
+                elements.registerErrorMessage.textContent = 'يرجى ملء جميع الحقول المطلوبة';
+                elements.registerErrorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                elements.registerErrorMessage.textContent = 'كلمات المرور غير متطابقة';
+                elements.registerErrorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (!termsAccepted) {
+                elements.registerErrorMessage.textContent = 'يجب الموافقة على الشروط والأحكام';
+                elements.registerErrorMessage.style.display = 'block';
+                return;
+            }
+            
+            elements.registerBtn.classList.add('btn-loading');
+            elements.registerBtn.disabled = true;
+            
+            try {
+                const response = await fetch('connect.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `action=register&full_name=${encodeURIComponent(fullName)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&password=${encodeURIComponent(password)}`
+                });
+                
+                const result = await response.text();
+                
+                if (result.includes('نجاح')) {
+                    elements.registerSuccessMessage.style.display = 'block';
+                    elements.registerErrorMessage.style.display = 'none';
+                    
+                    // Reset form
+                    document.getElementById('registrationFormElement').reset();
+                    
+                    // Switch to login after successful registration
+                    setTimeout(() => {
+                        switchAuthForm('login');
+                    }, 2000);
+                } else {
+                    elements.registerErrorMessage.textContent = 'حدث خطأ في التسجيل. قد يكون البريد الإلكتروني مستخدم بالفعل.';
+                    elements.registerErrorMessage.style.display = 'block';
+                    elements.registerSuccessMessage.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                elements.registerErrorMessage.textContent = 'حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.';
+                elements.registerErrorMessage.style.display = 'block';
+            } finally {
+                elements.registerBtn.classList.remove('btn-loading');
+                elements.registerBtn.disabled = false;
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
